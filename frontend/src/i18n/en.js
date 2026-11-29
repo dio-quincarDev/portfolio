@@ -37,17 +37,18 @@ export default {
   home: {
     metaTitle: 'Diogenes Quintero — Backend Java Developer',
     metaDescription:
-      'Backend Java developer. APIs and services with Spring Boot, OAuth2/JWT authentication, PostgreSQL, and Docker deployment.',
+      'Backend Java developer. I build systems that handle money and customer data, with accounts that balance and information separated by company.',
   },
   hero: {
     name: 'DIOGENES QUINTERO',
     title: 'BACKEND JAVA DEVELOPER',
     capabilities: 'Java · Spring Boot · PostgreSQL · Docker',
     tagline:
-      'I build APIs and services with Java and Spring Boot, focused on authentication, security, and deployment.',
+      'I build systems that handle money and customer data: the accounts balance, each company sees only its own information, and a failure never turns into lost money.',
     cta: {
       projects: 'View projects',
       contact: 'Contact',
+      about: 'About me →',
     },
   },
   projects: {
@@ -55,7 +56,7 @@ export default {
     eyebrow: 'WORK',
     metaTitle: 'Projects — Diogenes Quintero',
     metaDescription:
-      'Java backend projects: authentication, microservices, PostgreSQL, and Docker deployment.',
+      'Java backend projects: a SaaS for small-business accounting, a microservices bank, and business APIs, with tests and continuous deployment.',
     viewSource: 'View source code',
     viewVideo: 'View walkthrough',
     openProject: 'Open project details',
@@ -66,7 +67,7 @@ export default {
     components: 'COMPONENTS',
     keyDecisions: 'KEY DECISIONS',
     empty: 'No projects yet.',
-    diagram: 'Authentication flow',
+    diagram: 'Architecture',
     video: 'Walkthrough',
     tryDemo: 'Try demo',
     tryApi: 'Explore API',
@@ -84,16 +85,31 @@ export default {
     pymesAdmin: {
       name: 'Pymeq — Forensic Accounting',
       description:
-        'Multi-tenant forensic accounting SaaS. OAuth2/JWT authentication service, an identity-validating gateway, and schema-based isolation in PostgreSQL.',
+        'Multi-tenant forensic accounting SaaS for SMEs: 9 analytical engines, a 0-100 financial health score, and reports, with OAuth2/JWT and schema isolation in PostgreSQL.',
       problem:
-        'The application needed centralized authentication, isolation between organizations, and a single entry point for internal services.',
+        'SMEs and their accountants needed to turn invoices, costs, and sales into an actionable reading of financial health, without mixing each organization’s data and while keeping a single deployment.',
       solution:
-        'I implemented OAuth2 (Google), JWT, and refresh-token rotation, gateway validation, and multi-tenancy with auth/core schemas. Redis handles rate limiting, blacklists, and pending registrations.',
+        'I developed the product: a WebFlux gateway that validates JWT and injects identity, Auth with OAuth2 (Google/Facebook) and refresh-token rotation, and Core with 10 modules (invoices with ITBMS, expenses, loans, equity, sales, accounting, analytics, and PDF reports) over two isolated PostgreSQL schemas.',
       decisions: [
-        'Refresh-token rotation with reuse detection and full-family revocation.',
-        'JWT validation in the WebFlux gateway: internal services receive resolved identity.',
-        '206 automated tests: 150 unit and 56 integration tests with Testcontainers.',
-        'CI/CD with multi-architecture images and continuous deployment on Oracle Cloud.',
+        '9 CTE analytical engines and a 0-100 financial health score across profitability, efficiency, stability, and growth.',
+        '639 backend tests in CI: 169 unit and 58 integration in Auth, 285 and 78 in Core, and 49 in Gateway.',
+        'Six-hour idempotency, per-tenant numbering, access auditing, and four-role RBAC.',
+        'Multi-architecture Docker, continuous deployment on Oracle Cloud, and monitoring with VictoriaMetrics and Grafana.',
+      ],
+    },
+    byteBank: {
+      name: 'ByteBank — Money integrity',
+      description:
+        'Collaboration on a 7-microservice bank (Java 17, Kafka) inherited from another team. My work focused on money leaks, concurrency, and fraud controls.',
+      problem:
+        'The team received a repository with defects that moved money incorrectly: negative amounts, failed credits that were never reversed, concurrent transfers that overdrew accounts, and a fraud service nobody called.',
+      solution:
+        'My contribution: amount validation and automatic reversal, destination-status checks before debiting, SELECT ... FOR UPDATE locking on balances, fail-closed integration with ms-fraud, manager approval above €5,000, and a 0.5% fee with a €1 minimum on external transfers.',
+      decisions: [
+        'SELECT ... FOR UPDATE serializes debits and credits: four €30 transfers against €100 leave three completed and one rejected for insufficient funds.',
+        'Fail-closed: if ms-fraud does not respond, the transfer returns 503 and no money moves.',
+        'Fraud rules for amount (€20,000), external destination, and frequency (sixth check within 10 minutes).',
+        '191 tests in CI across nine modules, with real PostgreSQL through Testcontainers.',
       ],
     },
     fleetControl: {
@@ -139,51 +155,6 @@ export default {
         'Thymeleaf to generate weekly reports.',
       ],
     },
-    skillLink: {
-      name: 'SkillLink',
-      description:
-        'Backend collaboration on a mentorship and technical challenge platform for Alumnithon 2025.',
-      problem:
-        'The team needed JWT authentication and a profile API to connect developers with mentors.',
-      solution:
-        'My contribution: Spring Security and JWT authentication, the technical profile API, filtered search, validation, and OpenAPI documentation.',
-      decisions: [
-        'Registration and login with Spring Security, a JWT filter, and stateless configuration.',
-        'Profile creation and updates with technology and interest validation.',
-        'Filtered search and profile visibility controls.',
-        'Endpoint documentation with OpenAPI/Swagger.',
-      ],
-    },
-    sportPulse: {
-      name: 'SportPulse',
-      description:
-        'Collaboration on a football analytics platform with microservices consuming API-Football data.',
-      problem:
-        'The team needed centralized authentication, a gateway, and services that consumed the external API without duplicating logic.',
-      solution:
-        'My contribution: a JWT authentication service, a gateway with identity propagation and rate limiting, and fixtures, standings, teams, and leagues services.',
-      decisions: [
-        'Authentication service with registration, login, JWT, and tests.',
-        'Gateway with routing, JWT propagation, and Redis rate limiting.',
-        'Fixtures and standings integrated with API-Football through OpenFeign.',
-        'Redis cache, Dockerfiles, Compose, and network documentation.',
-      ],
-    },
-    swissRoute: {
-      name: 'SwissRoute',
-      description:
-        'Backend collaboration for Swiss public transport trip planning, integrated with transport.opendata.ch.',
-      problem:
-        'The team needed versioned persistence, authentication, and endpoints to search stations and connections without coupling the external API to the domain.',
-      solution:
-        'My contribution: PostgreSQL and Flyway persistence, JWT authentication, and station and connection endpoints, with unit and integration tests.',
-      decisions: [
-        'Station search by text and GPS coordinates.',
-        'Connections with up to five intermediate stops validated at the boundary.',
-        'WebClient with timeouts and explicit external API error handling.',
-        'Flyway migrations, PostgreSQL tests, and Swagger documentation.',
-      ],
-    },
   },
   contact: {
     title: 'CONTACT',
@@ -196,34 +167,35 @@ export default {
   about: {
     metaTitle: 'About — Diogenes Quintero',
     metaDescription:
-      'Backend Java developer with experience in Spring Boot, authentication, PostgreSQL, and service deployment.',
+      'Backend Java developer with experience in Spring Boot, financial products, databases, and service deployment.',
     title: 'Diogenes Quintero',
-    subtitle: 'Backend Java Developer',
-    bio: 'I build APIs and services with Java and Spring Boot. My recent work focuses on authentication, gateway identity validation, and continuous deployment. I document decisions and keep tests around critical flows.',
+    subtitle: 'Backend Java · Systems that move money',
+    bio: 'I build and maintain the backend of products that handle money and customer data. My job is to keep the accounts balanced, make sure each company sees only its own information, and prevent a failure from turning into lost money. I work with Java and Spring Boot, deploy with containers, and write down decisions so the team can carry on.',
     whatIBring: 'How I contribute to a team',
     skillsEyebrow: 'SKILLS',
     connectEyebrow: 'CONNECT',
     connectTitle: "Let's connect",
     skills: {
-      robust: {
-        title: 'Authentication and security',
-        text: 'OAuth2, JWT, refresh-token rotation, RBAC, and identity validation at the API boundary.',
+      dinero: {
+        title: "Money that doesn't go missing",
+        text: 'If an operation fails halfway through, it is undone. Every movement is recorded so it can be reviewed.',
       },
-      economical: {
-        title: 'Operations and deployment',
-        text: 'Docker, GitHub Actions CI/CD, multi-architecture images, and environment-based configuration.',
+      acceso: {
+        title: 'Each customer sees only their own',
+        text: 'I separate information by company and define what each type of user can do.',
       },
-      maintainable: {
-        title: 'Maintainable code',
-        text: 'Separation of concerns, versioned migrations, and integration tests against real dependencies.',
+      pruebas: {
+        title: 'Testing before it breaks',
+        text: 'I test critical flows against a real database, not just simulations.',
       },
-      learner: {
-        title: 'Continuous learning',
-        text: 'I practice through personal projects and collaborations, and follow changes in the Java ecosystem and deployment tooling.',
+      entrega: {
+        title: 'Delivering and operating',
+        text: 'I deploy with containers, automate tests and releases, and watch what happens in the system.',
       },
     },
     downloadCvEs: 'Download CV (ES)',
     downloadCvEn: 'Download CV (EN)',
+    website: 'Website',
   },
   stackSection: {
     eyebrow: 'TECH STACK',
@@ -231,6 +203,7 @@ export default {
     languages: 'LANGUAGES',
     frameworks: 'FRAMEWORKS',
     databases: 'DATABASES',
+    messaging: 'MESSAGING',
     devops: 'DEVOPS',
     testing: 'TESTING / BUILD',
     security: 'SECURITY / DOCS',

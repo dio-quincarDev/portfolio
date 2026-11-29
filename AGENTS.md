@@ -41,7 +41,7 @@ There is no test suite. `npm test` is a no-op. The validation gate is lint plus 
 
 - Source of truth for projects is `src/composables/useProjects.js`.
 - All user-facing copy belongs in `src/i18n/es.js` and `src/i18n/en.js`; keep both in sync.
-- Pymeq is the featured project. Its authentication diagram is `public/images/pymes-auth-flow.png`.
+- Pymeq is the featured project. Its architecture diagram is `public/images/pymes-architecture.svg`.
 - Collaborations must state the actual contribution. Do not claim whole-team work.
 - Keep the tone sober. No superlatives, marketing language, emojis, or unsupported metrics.
 - CV files in `public/cv/` are the same PDFs stored in `../data-profile/cv/`. Replace both together.

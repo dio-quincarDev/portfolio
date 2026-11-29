@@ -114,7 +114,7 @@
             <q-btn
               flat round
               icon="mdi-linkedin"
-              href="https://linkedin.com/in/dio-quincar"
+              href="https://www.linkedin.com/in/dio-quincar/"
               target="_blank" rel="noopener noreferrer"
               color="secondary" size="sm"
               aria-label="LinkedIn"
@@ -191,7 +191,7 @@
                 </svg>
               </q-icon>
             </q-btn>
-            <q-btn flat round icon="mdi-linkedin" href="https://linkedin.com/in/dio-quincar" target="_blank" rel="noopener noreferrer" @click="drawer = false" aria-label="LinkedIn" />
+            <q-btn flat round icon="mdi-linkedin" href="https://www.linkedin.com/in/dio-quincar/" target="_blank" rel="noopener noreferrer" @click="drawer = false" aria-label="LinkedIn" />
           </div>
         </div>
       </div>

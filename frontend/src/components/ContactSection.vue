@@ -36,7 +36,7 @@
       <q-btn
         flat round
         icon="mdi-linkedin"
-        href="https://linkedin.com/in/dio-quincar"
+        href="https://www.linkedin.com/in/dio-quincar/"
         target="_blank" rel="noopener noreferrer"
         color="secondary"
         aria-label="LinkedIn"

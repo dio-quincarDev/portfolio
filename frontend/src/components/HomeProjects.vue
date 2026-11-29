@@ -107,7 +107,7 @@ const { projects, getProjectById } = useProjects()
 const featured = computed(() => projects.value.find((project) => project.featured))
 const selected = computed(() =>
   projects.value
-    .filter((project) => project.category === 'personal-project' && !project.featured)
+    .filter((project) => !project.featured)
     .slice(0, 3),
 )
 

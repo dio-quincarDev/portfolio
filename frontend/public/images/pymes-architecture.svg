@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 580" width="900" height="580" role="img" aria-labelledby="pymeq-arch-title pymeq-arch-desc">
+  <title id="pymeq-arch-title">Pymeq — arquitectura</title>
+  <desc id="pymeq-arch-desc">El frontend Quasar envía peticiones al gateway WebFlux, que valida el JWT e inyecta la identidad a Auth y Core. Auth y Core escriben en esquemas separados de PostgreSQL; el gateway consulta Redis para la blacklist y el límite de tasa.</desc>
+  <defs>
+    <marker id="pymeq-arch-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5a6b73" />
+    </marker>
+  </defs>
+
+  <rect width="900" height="580" fill="#ffffff" />
+
+  <g font-family="Sora, Arial, sans-serif">
+    <text x="40" y="42" font-size="22" fill="#073b4c">Pymeq · arquitectura</text>
+  </g>
+  <text x="40" y="64" font-family="'JetBrains Mono', monospace" font-size="10" fill="#5a6b73">PRODUCTO PROPIO · MULTI-TENANT · DESPLEGADO EN ORACLE CLOUD</text>
+
+  <g fill="none" stroke="#5a6b73" stroke-width="1.5" marker-end="url(#pymeq-arch-arrow)">
+    <line x1="450" y1="154" x2="450" y2="186" />
+    <path d="M 390 270 V 282 Q 390 290 382 290 H 168 Q 160 290 160 298 V 316" />
+    <line x1="450" y1="270" x2="450" y2="316" />
+    <path d="M 510 270 V 282 Q 510 290 518 290 H 732 Q 740 290 740 298 V 316" />
+    <path d="M 160 396 V 412 Q 160 420 168 420 H 392 Q 400 420 400 428 V 446" />
+    <path d="M 740 396 V 412 Q 740 420 732 420 H 508 Q 500 420 500 428 V 446" />
+  </g>
+
+  <g font-family="'JetBrains Mono', monospace" font-size="10" fill="#5a6b73" text-anchor="middle">
+    <rect x="253" y="268" width="44" height="16" fill="#ffffff" />
+    <text x="275" y="280">JWT</text>
+    <rect x="589" y="268" width="72" height="16" fill="#ffffff" />
+    <text x="625" y="280">IDENTITY</text>
+    <rect x="260" y="398" width="44" height="16" fill="#ffffff" />
+    <text x="282" y="410">auth</text>
+    <rect x="600" y="398" width="44" height="16" fill="#ffffff" />
+    <text x="622" y="410">core</text>
+  </g>
+
+  <g stroke-width="1.5">
+    <rect x="330" y="90" width="240" height="64" rx="6" fill="#ffffff" stroke="#d9d3c7" />
+    <rect x="330" y="190" width="240" height="80" rx="6" fill="#fff5f7" stroke="#ef476f" />
+    <rect x="60" y="320" width="200" height="76" rx="6" fill="#ffffff" stroke="#d9d3c7" />
+    <rect x="350" y="320" width="200" height="76" rx="6" fill="#ffffff" stroke="#d9d3c7" />
+    <rect x="640" y="320" width="200" height="76" rx="6" fill="#fff5f7" stroke="#ef476f" />
+    <rect x="350" y="450" width="200" height="76" rx="6" fill="#ffffff" stroke="#d9d3c7" />
+  </g>
+
+  <g font-family="Sora, Arial, sans-serif" font-size="15" font-weight="600" fill="#073b4c" text-anchor="middle">
+    <text x="450" y="119">Frontend</text>
+    <text x="450" y="222">Gateway</text>
+    <text x="160" y="352">Auth</text>
+    <text x="450" y="352">Redis</text>
+    <text x="740" y="352">Core</text>
+    <text x="450" y="482">PostgreSQL</text>
+  </g>
+
+  <g font-family="'JetBrains Mono', monospace" font-size="10" fill="#5a6b73" text-anchor="middle">
+    <text x="450" y="140">Quasar 2 · Vue 3 · PWA</text>
+    <text x="450" y="242">WebFlux · puerto 8080</text>
+    <text x="450" y="259">JWT · identidad · blacklist</text>
+    <text x="160" y="374">OAuth2 · JWT · RBAC</text>
+    <text x="450" y="374">blacklist · rate limit</text>
+    <text x="740" y="374">10 módulos · 9 motores</text>
+    <text x="450" y="504">esquemas auth / core</text>
+  </g>
+
+  <line x1="40" y1="548" x2="860" y2="548" stroke="#d9d3c7" stroke-width="1" />
+  <text x="40" y="568" font-family="'JetBrains Mono', monospace" font-size="10" fill="#5a6b73">DOCKER MULTI-ARCH · CI/CD · VICTORIAMETRICS + GRAFANA · BACKUPS · 639 TESTS EN CI</text>
+</svg>

@@ -37,7 +37,7 @@
           </a>
           <a
             class="btn btn--accent-outline connect__btn"
-            href="https://linkedin.com/in/dio-quincar"
+            href="https://www.linkedin.com/in/dio-quincar/"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -50,6 +50,14 @@
             rel="noopener noreferrer"
           >
             GitHub
+          </a>
+          <a
+            class="btn btn--accent-outline connect__btn"
+            href="https://dioquincar.dev"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ $t('about.website') }}
           </a>
         </div>
       </section>
@@ -76,7 +84,7 @@ useMeta(() => ({
   },
 }))
 
-const skillKeys = ['robust', 'economical', 'maintainable', 'learner']
+const skillKeys = ['dinero', 'acceso', 'pruebas', 'entrega']
 
 useScrollAnimation()
 </script>

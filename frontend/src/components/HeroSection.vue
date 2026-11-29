@@ -13,6 +13,9 @@
         {{ $t('hero.cta.contact') }}
       </button>
     </div>
+    <RouterLink class="hero__about-link" to="/about">
+      {{ $t('hero.cta.about') }}
+    </RouterLink>
   </section>
 </template>
 
@@ -82,6 +85,21 @@ const goProjects = () => router.push('/projects')
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+}
+
+.hero__about-link {
+  display: inline-flex;
+  margin-top: 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+
+  &:hover {
+    color: var(--text);
+  }
 }
 
 @media (max-width: 599px) {
