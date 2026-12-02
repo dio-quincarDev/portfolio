@@ -37,14 +37,14 @@ export default {
   home: {
     metaTitle: 'Diógenes Quintero — Desarrollador Backend Java',
     metaDescription:
-      'Desarrollador backend Java. Construyo sistemas que manejan dinero y datos de clientes, con las cuentas cuadrando y la información separada por empresa.',
+      'Desarrollador backend Java. Límites claros, seguridad sólida y estructura mantenible en sistemas con Java y Spring.',
   },
   hero: {
     name: 'DIÓGENES QUINTERO',
     title: 'DESARROLLADOR BACKEND JAVA',
     capabilities: 'Java · Spring Boot · PostgreSQL · Docker',
     tagline:
-      'Construyo sistemas que manejan dinero y datos de clientes: las cuentas cuadran, cada empresa ve solo lo suyo y un fallo no termina en dinero perdido.',
+      'Sistemas backend seguros con Java y Spring: límites claros, seguridad sólida, estructura mantenible.',
     cta: {
       projects: 'Ver proyectos',
       contact: 'Contacto',
@@ -170,7 +170,7 @@ export default {
       'Desarrollador backend Java con experiencia en Spring Boot, productos financieros, bases de datos y despliegue de servicios.',
     title: 'Diógenes Quintero',
     subtitle: 'Backend Java · Sistemas que mueven dinero',
-    bio: 'Construyo y mantengo el backend de productos que manejan dinero y datos de clientes. Mi trabajo es que las cuentas cuadren, que cada empresa vea solo su información y que un fallo no termine en dinero perdido. Trabajo con Java y Spring Boot, despliego con contenedores y dejo por escrito las decisiones para que el equipo pueda continuar.',
+    bio: 'Desarrollo el backend de productos con Java y Spring Boot: límites claros entre los datos de cada empresa, seguridad en cada borde y una estructura que se puede mantener. Despliego con contenedores y dejo por escrito las decisiones para que el equipo pueda continuar.',
     whatIBring: 'Cómo aporto a un equipo',
     skillsEyebrow: 'HABILIDADES',
     connectEyebrow: 'CONECTEMOS',

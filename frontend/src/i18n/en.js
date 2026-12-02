@@ -37,14 +37,14 @@ export default {
   home: {
     metaTitle: 'Diogenes Quintero — Backend Java Developer',
     metaDescription:
-      'Backend Java developer. I build systems that handle money and customer data, with accounts that balance and information separated by company.',
+      'Backend Java developer. Clear boundaries, strong security, and maintainable structure in Java and Spring systems.',
   },
   hero: {
     name: 'DIOGENES QUINTERO',
     title: 'BACKEND JAVA DEVELOPER',
     capabilities: 'Java · Spring Boot · PostgreSQL · Docker',
     tagline:
-      'I build systems that handle money and customer data: the accounts balance, each company sees only its own information, and a failure never turns into lost money.',
+      'Secure backend systems with Java and Spring: clear boundaries, strong security, maintainable structure.',
     cta: {
       projects: 'View projects',
       contact: 'Contact',
@@ -170,7 +170,7 @@ export default {
       'Backend Java developer with experience in Spring Boot, financial products, databases, and service deployment.',
     title: 'Diogenes Quintero',
     subtitle: 'Backend Java · Systems that move money',
-    bio: 'I build and maintain the backend of products that handle money and customer data. My job is to keep the accounts balanced, make sure each company sees only its own information, and prevent a failure from turning into lost money. I work with Java and Spring Boot, deploy with containers, and write down decisions so the team can carry on.',
+    bio: 'I develop the backend of products with Java and Spring Boot: clear boundaries between each company\'s data, security at every edge, and a structure that can be maintained. I deploy with containers and write down decisions so the team can carry on.',
     whatIBring: 'How I contribute to a team',
     skillsEyebrow: 'SKILLS',
     connectEyebrow: 'CONNECT',
